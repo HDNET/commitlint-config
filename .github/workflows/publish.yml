@@ -13,11 +13,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
+            # Node 24 ships npm 11 (trusted publishing needs npm >= 11.5.1)
             - uses: actions/setup-node@v4
               with:
-                  node-version-file: .nvmrc
+                  node-version: 24
                   registry-url: https://registry.npmjs.org
-            # trusted publishing needs npm >= 11.5.1, Node 22.12 ships npm 10
-            - run: npm install -g npm@latest
             - run: npm ci
             - run: npm publish --access public
